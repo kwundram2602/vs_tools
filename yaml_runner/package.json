@@ -1,0 +1,33 @@
+{
+  "name": "yaml-runner",
+  "displayName": "YAML Runner",
+  "publisher": "local",
+  "version": "0.0.1",
+  "license": "MIT",
+  "repository": "local",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "yamlRunner.run", "title": "Run mit dieser Config…" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "yamlRunner.run", "when": "resourceExtname =~ /\\.ya?ml$/", "group": "navigation" }
+      ],
+      "editor/context": [
+        { "command": "yamlRunner.run", "when": "resourceExtname =~ /\\.ya?ml$/", "group": "navigation" }
+      ]
+    },
+    "configuration": {
+      "title": "YAML Runner",
+      "properties": {
+        "yamlRunner.commands": {
+          "type": "object",
+          "default": { "xyz": "uv run xyz --conf \"${file}\"" },
+          "description": "Name -> Befehl. ${file} = Pfad der YAML, ${workspaceFolder} = Projektordner."
+        }
+      }
+    }
+  }
+}
